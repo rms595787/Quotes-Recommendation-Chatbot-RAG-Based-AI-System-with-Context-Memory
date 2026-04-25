@@ -1,9 +1,13 @@
+# actions.py
+from actions.llm_helper import generate_llm_response
+from actions.retriever import get_relevant_quotes
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from actions.quotes import motivation_quotes, inspiration_quotes, love_quotes, humor_quotes
 import random
 import requests
+import traceback
 
 # Quotes coming from zenquotes.io API
 def get_api_quote():
@@ -23,83 +27,56 @@ def get_api_quote():
     return None
 
 
-class ActionMotivationQuote(Action):
+class ActionSmartQuote(Action):
 
-    def name(self) -> Text:
-        return "action_motivation_quote"
+    def name(self):
+        return "action_smart_quote"
 
-    def run(self, dispatcher: CollectingDispatcher,
-            tracker: Tracker,
-            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+    def run(self, dispatcher, tracker, domain):
 
-        api_quote = get_api_quote()
+        user_message = tracker.latest_message.get("text")
 
-        if api_quote:
-            dispatcher.utter_message(text=api_quote)
-        else:
-            quote = random.choice(motivation_quotes)
-            dispatcher.utter_message(text=f"📦 Backup Quote\n{quote}")
+        # 🧠 Extract user conversation history
+        conversation = [
+            event.get("text")
+            for event in tracker.events
+            if event.get("event") == "user"
+        ]
 
-        return []
+        # Keep last 5 messages (recent context)
+        # history = " | ".join(conversation[-5:])
+        history = "\n".join(conversation[-5:])
+        print("🧠 History:", history)
 
+        try:
+            # 🔥 MAIN SYSTEM (RAG)
+            relevant_quotes = get_relevant_quotes(user_message)
+            print("🔍 Retrieved Quotes:", relevant_quotes)
+            print("🧠 User Message:", user_message)
 
-# In case of API failure
-# Quotes coming from stored dataset
-class ActionInspirationQuote(Action):
+            response = generate_llm_response(user_message=user_message, history=history, retrieved_quotes=relevant_quotes)
 
-    def name(self) -> Text:
-        return "action_inspiration_quote"
+            dispatcher.utter_message(text=response)
+            return []
 
-    def run(self, dispatcher: CollectingDispatcher,
-            tracker: Tracker,
-            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        except Exception as e:
+            print("❌ RAG ERROR:", e)
+            traceback.print_exc()
 
-        api_quote = get_api_quote()
+        try:
+            # 🌐 API fallback
+            api_quote = get_api_quote()
 
-        if api_quote:
-            dispatcher.utter_message(text=api_quote)
-        else:
-            quote = random.choice(inspiration_quotes)
-            dispatcher.utter_message(text=f"📦 Backup Quote\n{quote}")
+            if api_quote:
+                dispatcher.utter_message(text=api_quote)
+                return []
 
-        return []
+        except Exception as e:
+            print("❌ API ERROR:", e)
+            traceback.print_exc()
 
-
-class ActionLoveQuote(Action):
-
-    def name(self) -> Text:
-        return "action_love_quote"
-
-    def run(self, dispatcher: CollectingDispatcher,
-            tracker: Tracker,
-            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-
-        api_quote = get_api_quote()
-
-        if api_quote:
-            dispatcher.utter_message(text=api_quote)
-        else:
-            quote = random.choice(love_quotes)
-            dispatcher.utter_message(text=f"📦 Backup Quote\n{quote}")
-
-        return []
-
-
-class ActionHumorQuote(Action):
-
-    def name(self) -> Text:
-        return "action_humor_quote"
-
-    def run(self, dispatcher: CollectingDispatcher,
-            tracker: Tracker,
-            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-
-        api_quote = get_api_quote()
-
-        if api_quote:
-            dispatcher.utter_message(text=api_quote)
-        else:
-            quote = random.choice(humor_quotes)
-            dispatcher.utter_message(text=f"📦 Backup Quote\n{quote}")
+        # 📦 FINAL fallback
+        quote = random.choice(motivation_quotes)
+        dispatcher.utter_message(text=f"📦 Backup Quote\n{quote}")
 
         return []

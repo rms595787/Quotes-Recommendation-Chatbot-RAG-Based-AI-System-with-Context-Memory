@@ -1,3 +1,4 @@
+# domain.yml
 version: "3.1"
 
 intents:
@@ -10,7 +11,7 @@ intents:
 
 responses:
   utter_greet:
-    - text: "Hello! I can recommend motivational, inspirational, love, or funny quotes."
+    - text: "Hey! Tell me how you're feeling 😊"
 
   utter_motivation:
     - text: "Success is not final, failure is not fatal: it is the courage to continue that counts."
@@ -33,10 +34,7 @@ responses:
     - text: "Goodbye! Stay positive and keep smiling."
 
 actions:
-  - action_motivation_quote
-  - action_inspiration_quote
-  - action_love_quote
-  - action_humor_quote
+  - action_smart_quote
 
 session_config:
   session_expiration_time: 60

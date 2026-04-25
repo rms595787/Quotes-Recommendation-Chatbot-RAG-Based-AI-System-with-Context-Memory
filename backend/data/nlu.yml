@@ -1,3 +1,4 @@
+# nlu.yml
 version: "3.1"
 
 nlu:
@@ -15,61 +16,61 @@ nlu:
     - greetings
     - what's up
     - how are you
-    - good day
     - hi there
     - hello there
-    - hey bot
-    - nice to meet you
     - hey assistant
     - hello assistant
     - hi friend
     - hey friend
+    - yo
+    - hii
+    - heyy
 
 - intent: motivation
   examples: |
     - give me motivation
     - motivate me
-    - motivational quote
+    - i feel like giving up
     - i feel demotivated
-    - inspire me to work
-    - give me motivation please
-    - i need motivation
-    - say something motivating
-    - encourage me
+    - i am tired of everything
+    - nothing is working for me
+    - i feel stuck in life
+    - i feel like quitting
+    - i don't feel like doing anything
+    - i am exhausted mentally
     - i need encouragement
     - help me stay motivated
-    - motivate me today
-    - give me a motivational line
-    - tell me something motivating
-    - i need inspiration to work
     - push me to do better
     - i need a motivational message
     - give me positive energy
-    - something motivating please
     - boost my motivation
+    - i am losing hope
+    - i feel like a failure
+    - i can't do this anymore
+    - everything feels overwhelming
 
 - intent: inspiration
   examples: |
     - inspire me
     - inspirational quote
     - give inspiration
-    - i need inspiration
     - say something inspiring
-    - give me an inspirational message
-    - tell me something inspiring
-    - inspire my day
+    - i want to do something big
     - inspire my life
-    - inspire me today
-    - say an inspiring quote
-    - give me inspiration please
-    - something inspiring please
-    - i want inspiration
-    - inspire me to achieve
     - inspire my goals
     - give me inspiring words
-    - motivate my dreams
-    - share inspiration
+    - i want to achieve something great
+    - help me think big
+    - give me vision
     - inspire my journey
+    - i want to grow in life
+    - help me dream bigger
+    - something inspiring please
+    - share inspiration
+    - motivate my dreams
+    - i want success inspiration
+    - give me life inspiration
+    - inspire me to achieve
 
 - intent: love
   examples: |
@@ -79,43 +80,43 @@ nlu:
     - tell me something about love
     - love message
     - romantic line
-    - give love quote
     - share a love quote
-    - love inspiration
     - relationship quote
-    - quote for lovers
     - something romantic
-    - romantic inspiration
     - love words
     - message about love
     - love saying
-    - love motivation
     - quote about relationships
     - something sweet
-    - romantic motivation
+    - i miss someone
+    - i feel love
+    - i want something romantic
+    - tell me something cute
+    - love thoughts
+    - romantic feelings
 
 - intent: humor
   examples: |
     - funny quote
     - make me laugh
-    - humor quote
     - tell me something funny
-    - funny line
     - give me a joke
     - make me smile
     - say something funny
-    - humorous quote
-    - tell a funny quote
     - share a joke
-    - make me laugh please
     - something funny
     - funny message
-    - laugh quote
     - tell a joke
+    - i feel bored
+    - cheer me up
+    - make me laugh please
+    - i need something funny
+    - lighten my mood
     - i want humor
-    - humor inspiration
-    - funny motivation
-    - comedy quote
+    - entertain me
+    - say something silly
+    - crack a joke
+    - i need a laugh
 
 - intent: goodbye
   examples: |
@@ -129,3 +130,6 @@ nlu:
     - talk later
     - end chat
     - close chat
+    - i'm leaving
+    - gotta go
+    - catch you later

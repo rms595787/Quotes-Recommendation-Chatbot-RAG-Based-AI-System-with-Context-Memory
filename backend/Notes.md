@@ -359,3 +359,11 @@ Say:
 > The Quotes Recommendation Chatbot uses **Rasa NLP framework** for intent recognition and dialogue management. The system identifies user intent such as motivation, inspiration, humor, or love using trained NLU data. Based on the detected intent, the chatbot responds with relevant quotes using predefined domain responses.
 
 ---
+
+# Now we integrate LLM (Open AI)
+
+[LLM](./LLM.md)
+
+# Now we integrate RAG
+
+[RAG](./RAG.md)

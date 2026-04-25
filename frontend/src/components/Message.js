@@ -1,3 +1,4 @@
+// message.js
 import React from "react";
 
 function Message({ sender, text }) {

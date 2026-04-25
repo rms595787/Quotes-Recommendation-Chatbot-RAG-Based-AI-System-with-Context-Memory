@@ -1,7 +1,9 @@
 # ------------------------
-# Rasa
+# Rasa (generated files only)
 # ------------------------
 backend/.rasa/
+backend/models/
+models/
 
 # ------------------------
 # Python
@@ -11,32 +13,46 @@ __pycache__/
 *.pyo
 *.pyd
 
+# Virtual environments
+venv/
+.venv/
+
 # Python build
 build/
 dist/
 *.egg-info/
 
-# Virtual environments
-venv/
-.venv/
-
-# Logs
-*.log
+# ------------------------
+# Environment variables (IMPORTANT)
+# ------------------------
+.env
+.env.*
+backend/.env
 
 # ------------------------
 # Node / React
 # ------------------------
 node_modules/
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React build (generated)
+frontend/build/
 
 # ------------------------
-# OS Files
+# Logs
+# ------------------------
+*.log
+
+# ------------------------
+# OS files
 # ------------------------
 .DS_Store
 Thumbs.db
 
 # ------------------------
-# Environment variables
+# IDE
 # ------------------------
-.env
-.env.*
+.vscode/
+.idea/

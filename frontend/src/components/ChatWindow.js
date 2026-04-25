@@ -1,3 +1,4 @@
+// chatwindow.js
 import React, { useState, useRef, useEffect } from "react";
 import Message from "./Message";
 
@@ -37,8 +38,9 @@ function ChatWindow({ messages, setMessages }) {
       );
 
       const data = await response.json();
+      console.log("Rasa Response:", data);
 
-      if (data.length > 0) {
+      if (data && data.length > 0) {
         const botMessages = data.map((msg) => ({
           sender: "bot",
           text: msg.text,
@@ -49,7 +51,7 @@ function ChatWindow({ messages, setMessages }) {
     } catch {
       const errorMessage = {
         sender: "bot",
-        text: "Something went wrong.",
+        text: "⚠️ Backend error. Check console.",
       };
 
       setMessages([...updatedMessages, errorMessage]);

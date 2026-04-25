@@ -1,34 +1,29 @@
+# stories.yml
 version: "3.1"
 
 stories:
 
-- story: greet user
-  steps:
-  - intent: greet
-  - action: utter_greet
-
 - story: motivation quote
   steps:
   - intent: motivation
-  - action: action_motivation_quote
+  - action: action_smart_quote
 
 - story: inspiration quote
   steps:
   - intent: inspiration
-  - action: action_inspiration_quote
+  - action: action_smart_quote
 
 - story: love quote
   steps:
   - intent: love
-  - action: action_love_quote
+  - action: action_smart_quote
 
 - story: humor quote
   steps:
   - intent: humor
-  - action: action_humor_quote
+  - action: action_smart_quote
 
-- story: goodbye
+- story: fallback smart response
   steps:
-  - intent: goodbye
-  - action: utter_goodbye
-
+  - intent: nlu_fallback
+  - action: action_smart_quote
